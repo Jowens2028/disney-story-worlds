@@ -51,6 +51,9 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 nav ul { display: flex; align-items: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font: 600 0.95rem/1.2 Arial, sans-serif; }
 nav a { display: inline-block; padding: 0.65rem 0.2rem; color: var(--ink); text-decoration: none; }
 nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #9b6b00; text-decoration-thickness: 3px; text-underline-offset: 0.45rem; }
+.music-toggle { min-height: 44px; padding: 0.6rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 0.88rem/1.2 Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.music-toggle[aria-pressed="true"] { background: var(--gold); }
+.music-toggle:hover { background: var(--blue); }
 .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 4rem; padding-block: clamp(4rem, 9vw, 7rem); }
 .eyebrow, .section-label, .card-number, .step-tag, .result-label { font-family: Arial, sans-serif; font-size: 0.8rem; line-height: 1.35; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .eyebrow { color: #71313b; }

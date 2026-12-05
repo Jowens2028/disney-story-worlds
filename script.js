@@ -1,5 +1,35 @@
 const pathForm = document.querySelector("#path-form");
 
+document.querySelectorAll("[data-music-toggle]").forEach((button) => {
+  const music = document.querySelector("[data-story-music]");
+  if (!music) return;
+
+  button.addEventListener("click", async () => {
+    if (music.paused) {
+      try {
+        await music.play();
+        button.textContent = "Ⅱ Pause music";
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", "Pause storybook music");
+      } catch {
+        button.textContent = "♪ Music unavailable";
+        button.setAttribute("aria-label", "Storybook music could not be played");
+      }
+    } else {
+      music.pause();
+      button.textContent = "♪ Play music";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", "Play storybook music");
+    }
+  });
+
+  music.addEventListener("ended", () => {
+    button.textContent = "♪ Play music";
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", "Play storybook music");
+  });
+});
+
 if (pathForm) {
   const moodControl = document.querySelector("#story-mood");
   const timeControl = document.querySelector("#time-choice");
